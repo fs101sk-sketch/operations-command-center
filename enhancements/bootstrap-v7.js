@@ -2,6 +2,48 @@
   'use strict';
   if (window.__OCC_SAFE_BOOTSTRAP_V7__) return;
   window.__OCC_SAFE_BOOTSTRAP_V7__ = true;
+  function installUnitCards() {
+    const deck = document.querySelector('.deck');
+    if (!deck) return;
+    const style = document.createElement('style');
+    style.textContent = `
+      .org > .resident-unit-stack { display:grid; grid-template-rows:minmax(min-content,1fr) minmax(min-content,1fr); gap:10px; min-width:0 }
+      body .org > .resident-unit-stack > .unit { min-height:0!important; min-width:0 }
+    `;
+    document.head.appendChild(style);
+    function update(org) {
+      const cards = Array.from(org.children);
+      const original = cards.find(card => card.dataset.planId === 'element-mtfhubq9-d8vhwq')
+        || cards.find(card => card.matches('.unit') && card.querySelector('h3')?.textContent.trim() === 'شؤون المقيمين');
+      if (!original || org.querySelector('.resident-unit-stack')) return;
+      const stack = document.createElement('div');
+      stack.className = 'resident-unit-stack';
+      const extra = document.createElement('div');
+      extra.className = 'unit';
+      extra.dataset.planId = 'unit-additional-resident-column';
+      const title = document.createElement('h3');
+      title.dataset.planId = 'unit-additional-resident-title';
+      title.textContent = 'وحدة جديدة';
+      const people = document.createElement('div');
+      people.className = 'people';
+      extra.append(title, people);
+      original.before(stack);
+      stack.append(original, extra);
+    }
+    function scan(node) {
+      if (node.nodeType !== 1) return;
+      if (node.matches('.org')) update(node);
+      else node.querySelectorAll('.org').forEach(update);
+    }
+    scan(deck);
+    new MutationObserver(records => {
+      for (const record of records) {
+        if (record.target.matches?.('.org')) update(record.target);
+        for (const node of record.addedNodes) scan(node);
+      }
+    }).observe(deck, {childList:true, subtree:true});
+  }
+  installUnitCards();
   const styleHref='enhancements/calendar-views-v6.css?v=20260903-6';
   const modules=[
     'enhancements/calendar-views-v6.js?v=20260903-6',
