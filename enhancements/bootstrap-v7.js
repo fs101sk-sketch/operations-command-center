@@ -51,7 +51,7 @@
     'enhancements/balance-editor-v7.js?v=20260903-7',
     'enhancements/resident-affairs-bundle-v7.js?v=20260903-7',
     'enhancements/user-management-v8.js?v=20260906-9',
-    'enhancements/library-add-fix.js?v=20260903-6'
+    'enhancements/library-add-fix.js?v=20261217-1'
   ];
   let attempts=0;
   const ready=()=>Boolean(document.querySelector('.deck')&&window.PlanEditorAPI&&window.PlanCalendarV6&&window.PlanCloudAuth);
